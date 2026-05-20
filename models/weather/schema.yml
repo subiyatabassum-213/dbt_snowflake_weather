@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: weather_transformed
+    description: "Cleaned weather data with heat category"
+    columns:
+      - name: city
+        description: "Indian city name"
+        tests:
+          - not_null
+          - unique
+      - name: heat_category
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Hot', 'Warm', 'Cool']
+
+  - name: weather_by_city
+    description: "Average temperature per city"
+    columns:
+      - name: city
+        tests:
+          - not_null
+          - relationships:
+              to: ref('weather_transformed')
+              field: city
+
+  - name: weather_summary
+    description: "Final city heat summary table"
+    columns:
+      - name: city
+        tests:
+          - not_null
